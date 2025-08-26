@@ -7,7 +7,7 @@ export default class BooksDAO{
         let query = `SELECT * 
                     FROM campus_textbooks.textbooks
                     LEFT JOIN categories ON textbooks.category_id = categories.category_id
-                    WHERE 1=1
+                    WHERE 1=1 AND is_sold = 0
                     `; //default query should filters be null;
         const params = []; 
 
@@ -83,7 +83,7 @@ export default class BooksDAO{
     try {
         //validate db Pool 
         validatedbPool(dbPoolBooks);
-
+        
          const [result] = await dbPoolBooks.query('CALL insert_textbook(?,?,?,?,?,?,?,?,?)',[sellerId,title,author,isbn,edition,condition_enum,price,description,category_id]);
       
         return result.affectedRows > 0
@@ -137,6 +137,36 @@ export default class BooksDAO{
 
     }
   }
+
+   //Mark tetxbok listing as sold
+   static async isBookSoldDAO(dbPoolBooks,sellerId,textbookId){
+    try {
+
+          //validate db Pool 
+          validatedbPool(dbPoolBooks);
+    
+    
+          //check if it's the owner that's marking the book as sold
+          const [isTheOwner] = await dbPoolBooks.query(`SELECT * FROM textbooks WHERE seller_id = ? AND textbook_id = ?`,[sellerId,textbookId])
+          if(isTheOwner.length === 0){
+        
+            return isTheOwner;
+            
+          } 
+
+         /*  UPDATE  textbooks
+          SET is_sold = 1
+          WHERE textbook_id = 37; */
+
+          const  [result] = await dbPoolBooks.query(`UPDATE textbooks SET is_sold = 1 WHERE textbook_id = ?`,[textbookId]);
+          return result.affectedRows > 0;
+
+    } catch (error) {
+      console.error("Error Marking textbook listing as sold ", error);
+      throw error;
+    }
+   }
+
 
   //Delete a textbook listing
 

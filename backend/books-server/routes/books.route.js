@@ -15,6 +15,7 @@ router.route('/:id').get(booksCtrl.apiGetBook);
 router.route('/textbooks').post(authenticateJWT,booksCtrl.apiAddBook)
 router.route('/textbooks/:id').put(authenticateJWT,booksCtrl.apiUpdateBook)
 router.route('/textbooks/:id').delete(authenticateJWT,booksCtrl.apiDeleteBook)
+router.route('/textbooks/sold/:id').put(authenticateJWT,booksCtrl.apiisBookSold)
 router.route('/users/:userId/textbooks').get(authenticateJWT,booksCtrl.apiGetAllBooks)
 
 export default router;

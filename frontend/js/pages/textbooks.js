@@ -26,6 +26,7 @@ const filters= {title:'',category:''};
 categoryFilter.addEventListener('change', ()=>{
     const categoryInput = categoryFilter.value;
     if (categoryInput) filters.category = categoryInput;
+    console.log(filters);
     displayTextbooks(filters,main);
 })
 

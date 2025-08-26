@@ -81,12 +81,12 @@ export default class BooksController{
            try {
                 //Authorization check
                 authorizationCheck(req,res);
-
+           
                 //get dbpool from the app instance
                 const dbPoolBooks  = getdbPool(req,dbPoolName);
-
+                
                 //Validate and Extract Data
-                if( !req.body.title|| !req.body.author || !req.body.isbn || !req.body.edition || !req.body.condition || !req.body.price || !req.body.description || !req.body.category_id){
+                if( !req.body.title|| !req.body.author || !req.body.isbn || !req.body.edition || !req.body.condition_enum || !req.body.price || !req.body.description || !req.body.category_id){
                     return res.status(401).json({ error: "Invalid Input: User input is not valid/missing" });
                   }
                 
@@ -216,6 +216,36 @@ export default class BooksController{
         } catch (error) {
             console.error(`Error deleting textbook listing:  ${error}`);
             res.status(500).json({error : error.message || "Server error during deleting textbook listing"})
+        }
+    }
+
+
+    //is textbook sold
+    static async apiisBookSold(req,res){
+        try {
+            authorizationCheck(req,res);
+
+            const dbPoolBooks  = getdbPool(req,dbPoolName);
+
+            //Get textbook Id from the request
+            const textbookId = parseInt(req.params.id);
+
+            //get the logged in  userId/Seller Id from the middleware
+            const sellerId = req.user.userId;
+
+            const success = await booksDAO.isBookSoldDAO(dbPoolBooks,sellerId,textbookId)
+
+            if (!success || success.length === 0) {
+                
+                return res.status(404).json({ error: "Textbook not found or no permission to mark as sold " });
+              } else {
+                return res.status(200).json({ message: "Textbook marked as sold successfully." });
+                
+              }
+            
+        } catch (error) {
+            console.error(`Error marking textbook listing as sold :  ${error}`);
+            res.status(500).json({error : error.message || "Server error during marking textbook listing as sold"}) 
         }
     }
 

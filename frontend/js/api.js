@@ -5,7 +5,9 @@ const API_Endpoints= {
     getCategories: 'http://localhost:3000/api/v1/bookshub/categories',
     addNewTextbook: 'http://localhost:3000/api/v1/bookshub/textbooks',
     getUserListings: (userId) => `http://localhost:3000/api/v1/bookshub/users/${userId}/textbooks`,
-    deleteTextBook: (bookId) => `http://localhost:3000/api/v1/bookshub/textbooks/${bookId}`
+    updateOrDeleteTextBook: (bookId) => `http://localhost:3000/api/v1/bookshub/textbooks/${bookId}`,
+    getBook: (bookId) => `http://localhost:3000/api/v1/bookshub/${bookId}`,
+    updateBookAsSold: (bookId) => `http://localhost:3000/api/v1/bookshub/textbooks/sold/${bookId}`,
 };
                                     
 export  const registerUser = async (userData) =>{
@@ -115,7 +117,6 @@ export const getAllUserListings =  async (userId,token) =>{
 };
 
 export const addNewTextbook = async (token, body = {}) =>{
-    console.log(body);
     try {
           const response = await fetch (`${API_Endpoints.addNewTextbook}`,{
             method : 'POST',
@@ -130,7 +131,7 @@ export const addNewTextbook = async (token, body = {}) =>{
             throw new Error(data.error || 'Get Book Listings Failed');
           }
 
-          console.log(data);
+        
           return data
 
     } catch (err) {
@@ -138,9 +139,69 @@ export const addNewTextbook = async (token, body = {}) =>{
     }
 }
 
+export const updateBook = async (bookId,token,body ={}) =>{
+    try {
+        const response = await fetch(API_Endpoints.updateOrDeleteTextBook(bookId),{
+            method : 'PUT',
+            headers : {'Content-Type' : 'Application/json',
+                        'Authorization' : `Bearer ${token}`
+            },
+            body: JSON.stringify(body)
+        });
+
+        const data =  await response.json();
+        if(!response.ok){
+            throw new Error(data.error || 'Update Book Listings Failed');
+        }
+
+        return data;
+    } catch (err) {
+        throw new Error(err.message || 'Unexpected error in updating textbook') 
+    }
+}
+
+export const markBookasSold = async (bookId,token) =>{
+      try {
+        const response = await fetch(API_Endpoints.updateBookAsSold(bookId),{
+            method:'PUT',
+            headers : {'Content-Type' : 'Application/json',
+                       'Authorization' : `Bearer ${token}`
+            }
+        })
+
+        const data =  await response.json();
+
+        if(!response.ok){
+            throw new Error(data.error || 'Mark Book Listing Failed');
+        }
+        return data;
+
+      } catch (err) {
+        throw new Error(err.message || 'Unexpected error in marking textbook as sold')
+      }
+}
+
+export const getBookById = async (bookId) =>{
+       try {
+        const response = await fetch(API_Endpoints.getBook(bookId),{
+            method : 'GET',
+            headers : {'Content-Type' : 'Application/json'}
+        })
+
+        const data =  await response.json();
+        if(!response.ok){
+            throw new Error(data.error || 'Get Book Listing Failed');
+        }
+
+        return data;
+    } catch (err) {
+        throw new Error(err.message || 'Unexpected error in getting textbook') 
+    }
+}
+
 export const deleteBookListing = async (bookId,token) =>{
     try {
-        const response = await fetch(API_Endpoints.deleteTextBook(bookId),{
+        const response = await fetch(API_Endpoints.updateOrDeleteTextBook(bookId),{
             method : 'DELETE',
             headers : {'Content-Type' : 'Application/json',
                        'Authorization' : `Bearer ${token}`

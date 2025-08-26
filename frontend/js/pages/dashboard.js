@@ -1,11 +1,14 @@
 import {getToken } from "../auth.js";
-import {displayMessage,decodeToken} from "../utils.js";
-import { getAllUserListings,deleteBookListing } from "../api.js";
+import {displayMessage,decodeToken,bookDetails} from "../utils.js";
+import { getAllUserListings,deleteBookListing,markBookasSold } from "../api.js";
 
 const main = document.getElementById('main');
 const messageBoxElement = document.getElementById('js-message-box');
 const home = document.getElementById('js-home-nav');
 const addNewButton = document.getElementById('js-addnew-button');
+
+
+
 /**
  * fetches all user/seller textbooks from the server and displays them
  * called when  dashboard page loads.
@@ -53,7 +56,8 @@ async function displayUserListings(main){
 
             const editButton = document.createElement('button');
             editButton.setAttribute('class','editButton');
-            
+            editButton.dataset.textbookId = book.textbook_id;
+        
             editButton.textContent = `🖋️`;
 
             const deleteButton = document.createElement('button');
@@ -62,8 +66,21 @@ async function displayUserListings(main){
         
             deleteButton.textContent = `🗑️`;
             
+            const isSoldButton = document.createElement('button');
+            isSoldButton.setAttribute('class', 'isSoldButton');
+            isSoldButton.dataset.textbookId = book.textbook_id;
+            isSoldButton.dataset.isSold = book.is_sold;
+            isSoldButton.textContent = `🚫`;
+            if(book.is_sold === 1){
+                isSoldButton.disabled = true
+                isSoldButton.textContent = `✅`;
+                
+                
+            }
             
-            divButton.append(editButton,deleteButton);
+            
+            
+            divButton.append(editButton,deleteButton,isSoldButton);
             divCard.append(thumb, title, author, price, condition,divButton);
             main.appendChild(divCard);
         });
@@ -109,7 +126,42 @@ main.addEventListener('click', async (event) =>{
         
             displayMessage(messageBoxElement, error.message, true);  
         }
+    };
+
+    if(target.classList.contains('editButton')){
+        const bookId = target.dataset.textbookId;
+        try {
+
+            //contrsut url with textbookID as query param
+            const editUrl = `../pages/update-book.html?id=${bookId}`
+            location.replace(editUrl);
+            
+        } catch (error) {
+            console.error("Error upating textbook", error.message);
+        
+            displayMessage(messageBoxElement, error.message, true);  
+        }
     }
+
+    if(target.classList.contains('isSoldButton')){
+        const bookId = target.dataset.textbookId;
+
+        try {
+            const confirmisSold = confirm('Are you sure you want to mark this textbook as sold ?');
+            if(confirmisSold){
+                const response = await markBookasSold(bookId,getToken());
+                if(response){
+                    displayUserListings(main);
+                    displayMessage(messageBoxElement,response.message);
+                }
+            }
+        } catch (error) {
+            console.error("Error marking textbook as sold", error.message);
+        
+            displayMessage(messageBoxElement, error.message, true);  
+        }
+    };
+
 })
 
 
