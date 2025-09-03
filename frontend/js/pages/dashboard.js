@@ -1,5 +1,5 @@
 import {getToken } from "../auth.js";
-import {displayMessage,decodeToken,bookDetails} from "../utils.js";
+import {displayMessage,decodeToken} from "../utils.js";
 import { getAllUserListings,deleteBookListing,markBookasSold } from "../api.js";
 
 const main = document.getElementById('main');
@@ -74,11 +74,7 @@ async function displayUserListings(main){
             if(book.is_sold === 1){
                 isSoldButton.disabled = true
                 isSoldButton.textContent = `✅`;
-                
-                
             }
-            
-            
             
             divButton.append(editButton,deleteButton,isSoldButton);
             divCard.append(thumb, title, author, price, condition,divButton);

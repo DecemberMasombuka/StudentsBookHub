@@ -1,0 +1,179 @@
+/* || RESET */
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+/* || VARIABLES */
+
+:root{
+    /* FONTS */
+
+}
+
+
+/*|| GENERAL STYLING*/
+
+html{
+    scroll-behavior: smooth;
+}
+body{
+   /*  display: flex;
+    flex-direction: column; */
+}
+
+
+
+/* HEADERS */
+
+header,footer{
+    position: sticky;
+    background-color: chocolate;
+
+}
+header{
+  top: 0;
+ /*  border: 3px solid red; */
+  text-align: center;
+
+}
+
+footer{
+    bottom: 0;
+/*     border: 3px solid rgb(1, 241, 109); */
+    text-align: center;
+  
+}
+
+
+
+.header_nav{
+    display: flex;
+    justify-content:space-between;
+    background-color: hwb(25 69% 4%)
+
+}
+.header__filter{
+    display: flex;
+}
+
+.header__ul{
+    display: flex;
+    gap: 50px;
+    
+}
+
+.header__search__form{
+    margin-right: 20px;
+}
+
+                       /*  TEXTBOOK PAGE! */
+/* HOME MAIN */
+.books__main{
+    border: 2px solid green;
+    display: flex; 
+    gap: 1.3rem;
+    justify-content: start;
+    flex-wrap: wrap;
+
+}
+
+
+/* every element in the main must take 15% of the width */
+.books__main > * {
+    flex: 1 1 20%;
+}
+
+
+/* BOOK CARD */
+.books__main .card{
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 1rem;
+    /* width: min(100%,350px); */ /* Fill up whatever the container is upto 350px */
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+}
+
+.books__main .card__img{
+    border: 5px double #333;
+    border-radius: 30%;
+}
+
+.books__main .card_lables{
+    /* border: 2px solid rgb(184, 111, 111); */
+    display: flex;
+    flex-direction: column;
+    font-weight: bolder;
+  
+}
+
+
+.books__main .card_values{
+    display: flex;
+    flex-direction: column;
+   /*  border: 2px solid red; */
+    margin-left: 25px;
+}
+
+
+.books__main .card_book_info{
+    /* border: 2px solid rgb(0, 255, 76); */
+    /* width: 100%; */
+    display: flex;
+    justify-content:center
+}
+
+
+                       /*  BOOK DETAILS PAGE! */
+
+/* ||BOOK DETAILS CARD */
+.book-details__main .card{
+    border: 2px solid orange;
+    display: flex;
+}
+
+.book-details__main .card__img {
+    border: 5px double #333;
+    border-radius: 30%;
+    width: 350px;
+    height: 350px;
+}
+
+.book-details__main .card_lables{
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+    font-weight: bolder;
+}
+
+
+.book-details__main .card_values{
+    display: flex;
+    flex-direction: column;
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+
+
+.book-details__main .card_book_info , 
+.card_seller_info
+{
+    display: flex;
+}
+
+.card_bookseller_info{
+    
+    display: grid;
+    align-items: center;
+    margin-left: 50px;
+    
+}

@@ -49,8 +49,9 @@ export default class BooksDAO{
 
         //validate db Pool 
         validatedbPool(dbPoolBooks);
+
        
-        const [result] = await dbPoolBooks.query('SELECT * FROM textbooks WHERE textbook_id = ?',[bookId])
+        const [result] = await dbPoolBooks.query('SELECT * FROM textbooks LEFT JOIN users ON textbooks.seller_id = users.user_id LEFT JOIN categories  ON textbooks.category_id = categories.category_id WHERE textbooks.textbook_id = ?',[bookId])
         const textBook = result[0];
 
         return textBook;

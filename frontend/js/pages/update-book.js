@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded',async () =>{
 
     try {
         const book = await getBookById(textbookId);
+
+        console.log(book);
         if(book){
             const titleInput = document.getElementById('js-title-input');
             const authorInput= document.getElementById('js-author-input')
@@ -28,6 +30,7 @@ document.addEventListener('DOMContentLoaded',async () =>{
             const priceInput = document.getElementById('js-price-input')
             const descriptionInput = document.getElementById('js-description-input')
             const categoryInput = document.getElementById('js-category-input')
+            
 
 
             titleInput.value = book.title

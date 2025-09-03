@@ -4,19 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TextBooks Page</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body>
-    <header>
+    <header class = "header">
         <h2 id="js-header_h2" class="header_h2">Welcome to Student Books Hub!</h2>
-    </header class = "header">
+    </header>
     <div class="header_nav">
-         <ul class="header__ul">
-             <li id="js-home-nav" ><a href="#">Home</a></li>
-             <li id="js-mylisting-nav"  ><a  href="#">My Listings</a></li>
-             <li id="js-login-nav" ><a href="login.html">Login</a></li>
-             <li id="js-register-nav" ><a href="./register.html">Register</a></li>
-             <li id="js-logout-button" class="header__ul_button"><button>Logout</button></li>
-         </ul>
+
+        <ul class="header__ul">
+            <li id="js-home-nav" ><a href="#">Home</a></li>
+            <li id="js-mylisting-nav"  ><a  href="#">My Listings</a></li>
+            <li id="js-login-nav" ><a href="login.html">Login</a></li>
+            <li id="js-register-nav" ><a href="./register.html">Register</a></li>
+            <li id="js-logout-button" class="header__ul_button"><button>Logout</button></li>
+        </ul>
 
          <div class="header__filter">
             <form role="search" class="header__search__form" id="js-filter_form">
@@ -27,20 +29,21 @@
                   <select name="category" id="js-category-input">
                     <option value="" disabled selected>Select category</option>
                   </select>
-            <div class="js-message-box" id="js-message-box"></div>
+            
             </form>
 
-         </div>
-
-         <button id="js-reset-filters">Reset Filters</button>
-
-    </div>
-
-    <main class = "home__main" id='main'>
-        <div>
+            <button id="js-reset-filters">Reset Filters</button>
 
         </div>
+
+        
+    </div>
+
+    <main class = "books__main" id='main'>
+
     </main>
+    <div class="js-message-box" id="js-message-box"></div>
+    <footer><h2>Footer</h2></footer>
     
 </body>
      <script src="https://cdn.jsdelivr.net/npm/jwt-decode@latest/build/jwt-decode.min.js"></script>

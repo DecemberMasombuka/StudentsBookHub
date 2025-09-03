@@ -35,51 +35,101 @@ export const displayTextbooks = async (filters,mainElement) => {
         //filter books array to only include books which matches the filters applied
         const filteredBooks = books.filter(book =>{
             //conditions to be checked for every item in books
+            
             const matchesTitle = !filters.title || book.title.toLowerCase().includes(filters.title.toLowerCase());
-            const matchesCategory = !filters.category || book.category_name.toLowerCase().includes(filters.category.toLowerCase());
-
+            const matchesCategory = !filters.category || String(book.category_id).toLowerCase().includes(filters.category.toLowerCase());
             return matchesCategory && matchesTitle; //save items that passes both condition checks.
         })
 
         if (filteredBooks.length === 0) {
-
+            console.log(filteredBooks);
             mainElement.innerHTML = '<p>No books found matching your filters.</p>';
             return;
         }
 
         filteredBooks.forEach(book => {
-            const divCard = document.createElement('div');
+            const divCard = document.createElement('a');
+            const viewMoreUrl = `../pages/book-details.html?id=${book.textbook_id}`
+            divCard.href = viewMoreUrl;
+
             divCard.setAttribute('class', 'card');
+        
+            const divCardLables = document.createElement('div');
+            divCardLables.setAttribute('class', 'card_lables');
+            
+            const divCardValues = document.createElement('div');
+            divCardValues .setAttribute('class', 'card_values');
+            
+            const divCardImage = document.createElement('div');
+            divCardImage.setAttribute('class', 'card_image');
+            
+            const divCardInformation = document.createElement('div');
+            divCardInformation.setAttribute('class', 'card_book_info');
+
+
 
             const thumb = document.createElement('img');
-            thumb.setAttribute('class', 'img');
+            thumb.setAttribute('class', 'card__img');
             thumb.setAttribute('width', '150px');
             thumb.setAttribute('height', '150px');
+            
+            
+            const titleLabel = document.createElement('label');
+            titleLabel.setAttribute('class', 'title_label');
+            titleLabel.innerHTML = "Title: "
 
-            const title = document.createElement('h4');
+            const title = document.createElement('label');
             title.setAttribute('class', 'title');
-            title.innerHTML = "Title: " + book.title;
+            title.innerHTML = book.title
 
-            const author = document.createElement('h4');
+            const authorLabel = document.createElement('label');
+            authorLabel .setAttribute('class', 'author_label');
+            authorLabel .innerHTML = "Author: "
+            
+            const author = document.createElement('label');
             author.setAttribute('class', 'author');
-            author.innerHTML = "Author: " + book.author;
+            author.innerHTML =  book.author;
 
-            const price = document.createElement('h4');
+            const priceLabel = document.createElement('label');
+            priceLabel.setAttribute('class', 'price_label');
+            priceLabel.innerHTML = "Price:";
+            
+            const price = document.createElement('label');
             price.setAttribute('class', 'price');
-            price.innerHTML = `Price: R ${book.price}`;
+            price.innerHTML = `R ${book.price}`
 
-            const condition = document.createElement('h4');
+            const conditionLabel = document.createElement('label');
+            conditionLabel.setAttribute('class', 'condition_label');
+            conditionLabel.innerHTML = `Condition:`;
+            
+            const condition = document.createElement('label');
             condition.setAttribute('class', 'condition');
-            condition.innerHTML = `Condition: ${book.condition_enum}`;
+            condition.innerHTML = `${book.condition_enum}`;
 
-            const category = document.createElement('h4');
+            const categoryLabel = document.createElement('label');
+            categoryLabel.setAttribute('class', 'category_label');
+            categoryLabel.innerHTML = `Category:`;
+            
+            const category = document.createElement('label');
             category.setAttribute('class', 'category');
-            category.innerHTML = `Category: ${book.category_name}`;
+            category.innerHTML = `${book.category_name}`;
+            
+            divCardLables.append(titleLabel,authorLabel,priceLabel,conditionLabel,categoryLabel);
+            divCardValues.append(title,author,price,condition,category);
+            divCardInformation.append(divCardLables,divCardValues)
+            divCardImage.append(thumb)
+            
 
-            divCard.append(thumb, title, author, price, condition, category);
+            
+            /* divCard.append(thumb,divCardLables,divCardValues, author, price, condition, category); */
+            divCard.append(divCardImage,divCardInformation);
             mainElement.appendChild(divCard);
+            
+           
         });
 
+        divCardEventListener(mainElement);
+   
     } catch (error) {
         console.error("Error fetching/displaying books:", error.message);
         const messageBoxElement = document.getElementById('js-message-box');
@@ -162,4 +212,15 @@ export const isValidISBN = (isbn)=>{
         
     }
 
+}
+
+/**
+ * Event Delegation function
+ * used when a user clicks in the cards to view more textbook  infor
+ * @param {Element} parentElement 
+ */
+function divCardEventListener(mainElement){
+    mainElement.addEventListener('click', () =>{
+
+    })
 }
