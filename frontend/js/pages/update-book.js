@@ -59,8 +59,14 @@ document.addEventListener('DOMContentLoaded',async () =>{
        }
 }) 
 
+
 updateForm.addEventListener('submit', async (event) =>{
     event.preventDefault();
+
+    const confirmUpdate = confirm("Are you sure you want to update this textbook listing?");
+
+    if(confirmUpdate){
+    
 
         const formData = new FormData(updateForm);
 
@@ -88,5 +94,7 @@ updateForm.addEventListener('submit', async (event) =>{
         
             displayMessage(messageBoxElement, error.message, true); 
         }
+
+    }
 
 })

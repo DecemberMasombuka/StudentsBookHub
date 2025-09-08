@@ -17,22 +17,23 @@
             <li id="js-mylisting-nav"  ><a  href="#">My Listings</a></li>
             <li id="js-login-nav" ><a href="login.html">Login</a></li>
             <li id="js-register-nav" ><a href="./register.html">Register</a></li>
-            <li id="js-logout-button" class="header__ul_button"><button>Logout</button></li>
+            <li  id="js-manage-profile-nav" ><a href="#" >Manage Profile</a></li>
+            <li id="js-logout-button" ><button class="header__ul_button">Logout</button></li>
         </ul>
 
          <div class="header__filter">
             <form role="search" class="header__search__form" id="js-filter_form">
                 <label for="js-query-input" class="header__search_label">Search by book title</label>
-                  <input type="search" id="js-query-input" name="queryname" placeholder="search...">
+                  <input type="search" class="header__search_input" id="js-query-input" name="queryname" placeholder="search...">
 
-                <label for="js-category-input">Category</label>
-                  <select name="category" id="js-category-input">
+                <label for="js-category-input" class="header__search_label">Category</label>
+                  <select name="category"  class="header__search_input" id="js-category-input">
                     <option value="" disabled selected>Select category</option>
                   </select>
             
             </form>
 
-            <button id="js-reset-filters">Reset Filters</button>
+            <button id="js-reset-filters" class="header__search_button">Reset Filters</button>
 
         </div>
 
@@ -43,7 +44,12 @@
 
     </main>
     <div class="js-message-box" id="js-message-box"></div>
-    <footer><h2>Footer</h2></footer>
+    <footer>  
+        <p>
+            <span class="nowrap">Copyright &copy; <time id = "year"></span>
+            <span class="nowrap">Student Books Hub!</span>
+        </p>
+   </footer>
     
 </body>
      <script src="https://cdn.jsdelivr.net/npm/jwt-decode@latest/build/jwt-decode.min.js"></script>

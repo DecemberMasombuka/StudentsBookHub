@@ -1,5 +1,5 @@
 import {getToken } from "../auth.js";
-import {displayMessage,decodeToken} from "../utils.js";
+import {displayMessage,decodeToken,truncate} from "../utils.js";
 import { getAllUserListings,deleteBookListing,markBookasSold } from "../api.js";
 
 const main = document.getElementById('main');
@@ -21,53 +21,80 @@ async function displayUserListings(main){
         
         main.innerHTML = '';
         const books = await getAllUserListings(decodeToken().userId,getToken());
-
+        console.log(books);
        if(books.length === 0){
         displayMessage(messageBoxElement,"No listings found",true);
        }
         books.forEach(book => {
             const divCard = document.createElement('div');
             divCard.setAttribute('class', 'card');
-            divCard.style.border = '2px solid red';
+
+            const divCardLables = document.createElement('div');
+            divCardLables.setAttribute('class', 'card_lables');
+            
+            const divCardValues = document.createElement('div');
+            divCardValues .setAttribute('class', 'card_values');
+            
+            const divCardImage = document.createElement('div');
+            divCardImage.setAttribute('class', 'card_image');
+            
+            const divCardInformation = document.createElement('div');
+            divCardInformation.setAttribute('class', 'card_book_info');
+
             const thumb = document.createElement('img');
-            thumb.setAttribute('class', 'img');
-            thumb.setAttribute('width', '150px');
-            thumb.setAttribute('height', '150px');
+            thumb.setAttribute('class', 'card__img');
+            thumb.src = "../img/contact.jpg"
 
-            const title = document.createElement('h4');
+            const titleLabel = document.createElement('label');
+            titleLabel.setAttribute('class', 'title_label');
+            titleLabel.innerHTML = "Title: "
+
+            const title = document.createElement('label');
             title.setAttribute('class', 'title');
-            title.innerHTML = "Title: " + book.title;
+            title.innerHTML = truncate(book.title,15)
 
-            const author = document.createElement('h4');
+            const authorLabel = document.createElement('label');
+            authorLabel .setAttribute('class', 'author_label');
+            authorLabel .innerHTML = "Author: "
+
+            const author = document.createElement('label');
             author.setAttribute('class', 'author');
-            author.innerHTML = "Author: " + book.author;
+            author.innerHTML =  truncate(book.author,15);
 
-            const price = document.createElement('h4');
+            const priceLabel = document.createElement('label');
+            priceLabel.setAttribute('class', 'price_label');
+            priceLabel.innerHTML = "Price:";
+            
+            const price = document.createElement('label');
             price.setAttribute('class', 'price');
-            price.innerHTML = `Price: R ${book.price}`;
+            price.innerHTML = `R ${truncate(book.price,15)}`
 
-            const condition = document.createElement('h4');
+            const conditionLabel = document.createElement('label');
+            conditionLabel.setAttribute('class', 'condition_label');
+            conditionLabel.innerHTML = `Condition:`;
+            
+            const condition = document.createElement('label');
             condition.setAttribute('class', 'condition');
-            condition.innerHTML = `Condition: ${book.condition_enum}`;
+            condition.innerHTML = `${truncate(book.condition_enum,15)}`;
+
 
             const divButton = document.createElement('div');
-            divButton.setAttribute('class','divButton');
-            divButton.style.border = '2px solid blue';
+            divButton.setAttribute('class','div_button');
 
             const editButton = document.createElement('button');
-            editButton.setAttribute('class','editButton');
+            editButton.setAttribute('class','edit_button');
             editButton.dataset.textbookId = book.textbook_id;
         
             editButton.textContent = `🖋️`;
 
             const deleteButton = document.createElement('button');
-            deleteButton.setAttribute('class', 'deleteButton');
+            deleteButton.setAttribute('class', 'delete_button');
             deleteButton.dataset.textbookId = book.textbook_id;
         
             deleteButton.textContent = `🗑️`;
             
             const isSoldButton = document.createElement('button');
-            isSoldButton.setAttribute('class', 'isSoldButton');
+            isSoldButton.setAttribute('class', 'isSold_button');
             isSoldButton.dataset.textbookId = book.textbook_id;
             isSoldButton.dataset.isSold = book.is_sold;
             isSoldButton.textContent = `🚫`;
@@ -77,7 +104,12 @@ async function displayUserListings(main){
             }
             
             divButton.append(editButton,deleteButton,isSoldButton);
-            divCard.append(thumb, title, author, price, condition,divButton);
+            divCardLables.append(titleLabel,authorLabel,priceLabel,conditionLabel);
+            divCardValues.append(title,author,price,condition);
+            divCardInformation.append(divCardLables,divCardValues)
+            divCardImage.append(thumb)
+
+            divCard.append(divCardImage,divCardInformation,divButton);
             main.appendChild(divCard);
         });
 
@@ -104,7 +136,7 @@ addNewButton.addEventListener('click', ()=>{
 main.addEventListener('click', async (event) =>{
     const target = event.target;
     
-    if(target.classList.contains('deleteButton')){
+    if(target.classList.contains('delete_button')){
         const bookId = target.dataset.textbookId;
         try {
             const confirmDelete = confirm('Are you sure you want to delete this textbook?');
@@ -124,7 +156,7 @@ main.addEventListener('click', async (event) =>{
         }
     };
 
-    if(target.classList.contains('editButton')){
+    if(target.classList.contains('edit_button')){
         const bookId = target.dataset.textbookId;
         try {
 
@@ -139,7 +171,7 @@ main.addEventListener('click', async (event) =>{
         }
     }
 
-    if(target.classList.contains('isSoldButton')){
+    if(target.classList.contains('isSold_button')){
         const bookId = target.dataset.textbookId;
 
         try {

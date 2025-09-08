@@ -8,9 +8,11 @@ const searchFilter =document.getElementById('js-query-input');
 
 
 const myListingNav = document.getElementById('js-mylisting-nav');
+const ManageProfileNav = document.getElementById('js-manage-profile-nav');
 const loginNav = document.getElementById('js-login-nav');
 const registerNav = document.getElementById('js-register-nav');
 const logoutButton = document.getElementById('js-logout-button');
+
 
 
 const welcomeMessage = document.getElementById('js-header_h2');
@@ -60,6 +62,8 @@ document.addEventListener("DOMContentLoaded", function() {
   //if user is authenticated, then hide/show certain nav bar elements(login,register,logout);
     if(isAuthenticated()){
         myListingNav.style.display = 'js-mylisting-nav';
+        ManageProfileNav.style.display = 'js-manage-profile-nav';
+        
 
         myListingNav.addEventListener('click', ()=>{
             location.replace('../pages/dashboard.html');
@@ -72,6 +76,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }else{
 
         myListingNav.style.display = 'none';
+        ManageProfileNav.style.display = 'none';
 
         logoutButton.style.display = "none";
         loginNav.style.display = "js-login-nav";

@@ -53,8 +53,7 @@ async function displayTextbookDetails(mainElement,messageBoxElement,textbookId){
 
             const thumb = document.createElement('img');
             thumb.setAttribute('class', 'card__img');
-            thumb.setAttribute('width', '150px');
-            thumb.setAttribute('height', '150px');
+            thumb.src = "../img/contact.jpg"
             
             
             const titleLabel = document.createElement('label');

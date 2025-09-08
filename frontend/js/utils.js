@@ -70,8 +70,8 @@ export const displayTextbooks = async (filters,mainElement) => {
 
             const thumb = document.createElement('img');
             thumb.setAttribute('class', 'card__img');
-            thumb.setAttribute('width', '150px');
-            thumb.setAttribute('height', '150px');
+            thumb.src = "../img/contact.jpg"
+
             
             
             const titleLabel = document.createElement('label');
@@ -80,7 +80,7 @@ export const displayTextbooks = async (filters,mainElement) => {
 
             const title = document.createElement('label');
             title.setAttribute('class', 'title');
-            title.innerHTML = book.title
+            title.innerHTML = truncate(book.title,15)
 
             const authorLabel = document.createElement('label');
             authorLabel .setAttribute('class', 'author_label');
@@ -88,7 +88,7 @@ export const displayTextbooks = async (filters,mainElement) => {
             
             const author = document.createElement('label');
             author.setAttribute('class', 'author');
-            author.innerHTML =  book.author;
+            author.innerHTML =  truncate(book.author,15);
 
             const priceLabel = document.createElement('label');
             priceLabel.setAttribute('class', 'price_label');
@@ -96,7 +96,7 @@ export const displayTextbooks = async (filters,mainElement) => {
             
             const price = document.createElement('label');
             price.setAttribute('class', 'price');
-            price.innerHTML = `R ${book.price}`
+            price.innerHTML = `R ${truncate(book.price,15)}`
 
             const conditionLabel = document.createElement('label');
             conditionLabel.setAttribute('class', 'condition_label');
@@ -104,7 +104,7 @@ export const displayTextbooks = async (filters,mainElement) => {
             
             const condition = document.createElement('label');
             condition.setAttribute('class', 'condition');
-            condition.innerHTML = `${book.condition_enum}`;
+            condition.innerHTML = `${truncate(book.condition_enum,15)}`;
 
             const categoryLabel = document.createElement('label');
             categoryLabel.setAttribute('class', 'category_label');
@@ -112,20 +112,16 @@ export const displayTextbooks = async (filters,mainElement) => {
             
             const category = document.createElement('label');
             category.setAttribute('class', 'category');
-            category.innerHTML = `${book.category_name}`;
+            category.innerHTML = `${truncate(book.category_name,15)}`;
             
             divCardLables.append(titleLabel,authorLabel,priceLabel,conditionLabel,categoryLabel);
             divCardValues.append(title,author,price,condition,category);
             divCardInformation.append(divCardLables,divCardValues)
             divCardImage.append(thumb)
             
-
-            
-            /* divCard.append(thumb,divCardLables,divCardValues, author, price, condition, category); */
             divCard.append(divCardImage,divCardInformation);
             mainElement.appendChild(divCard);
             
-           
         });
 
         divCardEventListener(mainElement);
@@ -223,4 +219,15 @@ function divCardEventListener(mainElement){
     mainElement.addEventListener('click', () =>{
 
     })
+}
+
+
+/**
+ * Trims book details 
+ * used when book details are too long to display in the card
+ * @param {string} str  {number} length
+ */
+
+export function truncate(str,length){
+ return str.length > length ? str.slice(0,length) + "..." : str
 }

@@ -11,49 +11,105 @@
 
 :root{
     /* FONTS */
+    --FF: "Nunito",sans-serif;
+    --FF-HEADINGS:"Fugaz One","cursive";
+    --FS:clamp(1rem,2.2vh,1.5rem);
+
+    /* COLOURS */
+    --BGCOLOR-FADE:rgb(221, 244, 231);
+    --BGCOLOR:rgb(98, 138, 115);
+    --BGIMAGE: linear-gradient(to bottom,var(--BGCOLOR),var(--BGCOLOR-FADE));
+    
+    --HEADER-BGCOLOR:  RGB(50, 82, 62);
+    --NAV-BGCOLOR: #67C090;
+
+    --BUTTON-COLOR : #020202;
+    --FORM-BORDER-COLOR : #ccc;
+
+    --LINK-ACTIVE:rgb(98, 138, 115);
+    --LINK-COLOR:#000;
+    --LINK-HOVER:rgb(221, 244, 231);
+
+     /* PADDING */
+     --PADDING-TB: 0.25em;
+     --PADDING-LR: 2.5%;
+
+    /* STANDARD MARGIN */
+    --MARGIN:clamp(1em,2.5vh,1.5em) 0;
+
 
 }
 
+/*  || UTILITY CLASSES */
+.nowrap{
+    white-space: nowrap;
+}
 
 /*|| GENERAL STYLING*/
 
 html{
     scroll-behavior: smooth;
+    font-family: var(--FF);
+    font-size: var(--FS);
+    background-color: var(--BGCOLOR);
+    background-image: var(--BGIMAGE);
 }
+
 body{
-   /*  display: flex;
-    flex-direction: column; */
+    min-height: 100vh;
+    /* box-shadow: 0 0 10px red; */
 }
 
 
+h2{
+    letter-spacing: .1em;
+    font-family: var(--FF-HEADINGS);
+}
+
+a:any-link{
+    color: var(--LINK-COLOR);
+}
+a:active{
+    color: var(--LINK-ACTIVE);
+}
+
+a:hover, a:focus{
+    color: var(--LINK-HOVER);
+}
 
 /* HEADERS */
 
 header,footer{
     position: sticky;
-    background-color: chocolate;
+    background-color: var(--HEADER-BGCOLOR);
+    padding: var(--PADDING-TB) var(--PADDING-LR);
 
 }
 header{
   top: 0;
  /*  border: 3px solid red; */
   text-align: center;
+  z-index: 1;
 
 }
-
 footer{
     bottom: 0;
 /*     border: 3px solid rgb(1, 241, 109); */
     text-align: center;
-  
 }
-
 
 
 .header_nav{
     display: flex;
     justify-content:space-between;
-    background-color: hwb(25 69% 4%)
+    background-color: var(--NAV-BGCOLOR);
+    padding: var(--PADDING-TB) var(--PADDING-LR);
+
+}
+
+.header__ul{
+    list-style: none;
+    font-weight: bold;
 
 }
 .header__filter{
@@ -66,32 +122,56 @@ footer{
     
 }
 
+
 .header__search__form{
     margin-right: 20px;
 }
 
+.header__search_label{
+    font-weight: bold;
+}
+
+.header__search_input{
+    padding: .2em;
+    border-radius: 10px;
+    border-width: 2px;
+    border: 1px solid var(--FORM-BORDER-COLOR);
+}
+
+.header__ul_button,.header__search_button{
+    padding: .2em;
+    border-radius:  10px;
+    color: var(--BUTTON-COLOR);
+}
+
+
                        /*  TEXTBOOK PAGE! */
 /* HOME MAIN */
-.books__main{
+.books__main , .listings__main{
     border: 2px solid green;
     display: flex; 
-    gap: 1.3rem;
-    justify-content: start;
+    gap: .5rem;
+    justify-content: center;
     flex-wrap: wrap;
-
+    padding: var(--PADDING-TB) var(--PADDING-LR);
+    margin: var(--MARGIN);
 }
 
 
 /* every element in the main must take 15% of the width */
 .books__main > * {
-    flex: 1 1 20%;
+    flex: 0 0 23.84%;   /*stop flex grow and shrink ,keep it 23.84*/
+    /* max-width: 23.84%; */   /* just precautions to mkeep the max width at 23.84  */
 }
+
+
 
 
 /* BOOK CARD */
 .books__main .card{
     display: flex;
     flex-direction: column;
+    gap: .5em;
     align-items: center; 
     border: 2px solid black;
     border-radius: 15px;
@@ -105,9 +185,12 @@ footer{
 .books__main .card__img{
     border: 5px double #333;
     border-radius: 30%;
+    width: 150px;
+    height: 150px;
 }
 
-.books__main .card_lables{
+.books__main .card_lables ,
+.listings__main  .card_lables{
     /* border: 2px solid rgb(184, 111, 111); */
     display: flex;
     flex-direction: column;
@@ -116,7 +199,8 @@ footer{
 }
 
 
-.books__main .card_values{
+.books__main .card_values,
+.listings__main .card_values{
     display: flex;
     flex-direction: column;
    /*  border: 2px solid red; */
@@ -124,9 +208,9 @@ footer{
 }
 
 
-.books__main .card_book_info{
-    /* border: 2px solid rgb(0, 255, 76); */
-    /* width: 100%; */
+.books__main .card_book_info ,
+.listings__main .card_book_info{
+
     display: flex;
     justify-content:center
 }
@@ -138,6 +222,8 @@ footer{
 .book-details__main .card{
     border: 2px solid orange;
     display: flex;
+    padding: var(--PADDING-TB) var(--PADDING-LR);
+    margin: var(--MARGIN);
 }
 
 .book-details__main .card__img {
@@ -176,4 +262,111 @@ footer{
     align-items: center;
     margin-left: 50px;
     
+}
+
+
+                       /*  LISTINGS PAGE! */
+
+
+.listings__main> * {
+    flex: 0 0 23.84%;  
+    max-width: 23.84%;
+}
+
+/* BOOK CARD */
+.listings__main .card{
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    align-items: center; 
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+}
+
+.listings__main .card__img {
+    border: 5px double #333;
+    border-radius: 30%;
+    width: 150px;
+    height: 150px;
+}
+
+.div_button{
+    display: flex;
+    gap: 1.5rem
+}
+
+                       /*  UPDATE/EDIT LISTINGS PAGE! */
+
+.header__update-book__form,
+.header__add-book__form
+{
+    display: flex;
+    gap: 1.5em;
+    justify-content: center; 
+    flex-wrap: wrap;
+
+}
+
+.formGroup__div{
+    margin: 1em 0;
+}
+
+.header__update-book__form> * {
+    flex: 0 0 23.84%;   /*stop flex grow and shrink ,keep it 23.84*/
+    max-width: 23.84%;   /* just precautions to mkeep the max width at 23.84  */
+}
+
+.header__add-book__form> * {
+    flex: 0 0 23.84%;   
+    max-width: 23.84%;   
+}
+
+
+.update-book__label{
+    display: block;
+    font-weight: bolder;
+}
+
+
+.update-book__input , .update-book__select ,.update-book__textarea{
+    padding: .4em;
+    border-radius: 15px;
+    border-width: 2px;
+    width: 100%;
+    border: 1px solid var(--FORM-BORDER-COLOR);
+}
+
+.update-book__textarea{
+    max-height: 60px;
+    min-height: 60px;
+    max-width: 100%;
+    min-width: 100%;
+}
+
+
+.formGroup__buttons{
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.update-book__button, 
+.header_submit-book
+{
+    padding: .5em;
+    border-radius:  15px;
+    color: var(--BUTTON-COLOR);
+}
+
+                       /*  ADD NEW TEXTBOOK LISTING PAGE! */
+.delete_button,
+.edit_button,
+.isSold_button{
+    padding: .2em;
+    border-radius:  15px;
+    color: var(--BUTTON-COLOR);
 }
