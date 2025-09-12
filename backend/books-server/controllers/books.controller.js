@@ -142,7 +142,7 @@ export default class BooksController{
                 "author",
                 "isbn",
                 "edition",
-                "condiition_enum",
+                "condition_enum",
                 "price",
                 "description",
                 "category_id"

@@ -76,6 +76,7 @@ updateForm.addEventListener('submit', async (event) =>{
         //convert price and category_Id to Int
         body.price = parseFloat(body.price);
         body.category_id = parseFloat(body.category_id);
+
             
         if(!isValidISBN(formData.get('isbn'))){
             displayMessage(messageBoxElement,"Invalid ISBN", true);

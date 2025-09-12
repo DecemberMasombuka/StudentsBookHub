@@ -29,7 +29,7 @@ document.getElementById('js-registration-form').addEventListener('submit',async(
                 saveToken(data.token);
 
                 
-                location.replace('../pages/textbooks.html'); 
+                location.replace('../pages/login.html'); 
                
   } catch (error) {
     console.error(`Registration failed:` ,error.message);

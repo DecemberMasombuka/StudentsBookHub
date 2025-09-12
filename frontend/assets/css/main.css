@@ -19,7 +19,8 @@
     --BGCOLOR-FADE:rgb(221, 244, 231);
     --BGCOLOR:rgb(98, 138, 115);
     --BGIMAGE: linear-gradient(to bottom,var(--BGCOLOR),var(--BGCOLOR-FADE));
-    
+    --HEADER-FONTCOLOR: #FFFFFF;
+    --MAIN-FONTCOLOR:#F0F0F0;
     --HEADER-BGCOLOR:  RGB(50, 82, 62);
     --NAV-BGCOLOR: #67C090;
 
@@ -56,6 +57,8 @@ html{
 }
 
 body{
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
     /* box-shadow: 0 0 10px red; */
 }
@@ -81,6 +84,7 @@ a:hover, a:focus{
 
 header,footer{
     position: sticky;
+    color: var(--HEADER-FONTCOLOR);
     background-color: var(--HEADER-BGCOLOR);
     padding: var(--PADDING-TB) var(--PADDING-LR);
 
@@ -145,13 +149,18 @@ footer{
 }
 
 
+.message-box{
+    color: white;
+}
+
                        /*  TEXTBOOK PAGE! */
 /* HOME MAIN */
 .books__main , .listings__main{
-    border: 2px solid green;
     display: flex; 
+    flex: 1 ;
     gap: .5rem;
     justify-content: center;
+    align-items: flex-start; /*align cards at the startin point without strecthing */
     flex-wrap: wrap;
     padding: var(--PADDING-TB) var(--PADDING-LR);
     margin: var(--MARGIN);
@@ -218,10 +227,17 @@ footer{
 
                        /*  BOOK DETAILS PAGE! */
 
+.book-details__main{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 /* ||BOOK DETAILS CARD */
 .book-details__main .card{
-    border: 2px solid orange;
     display: flex;
+    justify-content: center;
     padding: var(--PADDING-TB) var(--PADDING-LR);
     margin: var(--MARGIN);
 }
@@ -301,6 +317,11 @@ footer{
 
                        /*  UPDATE/EDIT LISTINGS PAGE! */
 
+
+.update-book__main{
+    flex: 1;
+}
+
 .header__update-book__form,
 .header__add-book__form
 {
@@ -326,13 +347,19 @@ footer{
 }
 
 
-.update-book__label{
+.update-book__label,
+.add-book__label{
     display: block;
     font-weight: bolder;
 }
 
 
-.update-book__input , .update-book__select ,.update-book__textarea{
+.update-book__input ,
+.add-book__input,
+.update-book__select ,
+.add-book__select,
+.update-book__textarea,
+.add-book__textarea{
     padding: .4em;
     border-radius: 15px;
     border-width: 2px;
@@ -340,7 +367,10 @@ footer{
     border: 1px solid var(--FORM-BORDER-COLOR);
 }
 
-.update-book__textarea{
+.update-book__textarea,
+.add-book__textarea,
+.update-book__file-input,
+.add-book__file-input{
     max-height: 60px;
     min-height: 60px;
     max-width: 100%;
@@ -363,6 +393,12 @@ footer{
 }
 
                        /*  ADD NEW TEXTBOOK LISTING PAGE! */
+
+.add-book__main{
+    flex: 1;
+
+}
+
 .delete_button,
 .edit_button,
 .isSold_button{
@@ -370,3 +406,71 @@ footer{
     border-radius:  15px;
     color: var(--BUTTON-COLOR);
 }
+
+
+                       /*  LOGIN AND REGISTRATION PAGES! */
+.login__body,
+.registration__body{
+    width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+}
+
+.login__main,
+.registration__main{
+    height: 500px;
+    padding: var(--PADDING-TB) var(--PADDING-LR);
+    border: 2px solid black;
+    border-radius: 15px;
+
+}
+
+.login__welcome-message,
+.registration__welcome-message{
+    margin:4rem 0  3rem;
+    text-align: center;
+}
+
+.login__welcome,
+.registration__welcome{
+    font-weight: bold;
+    font-size: large;
+    display: block;
+}
+
+.login__input,
+.registration__input,
+.registration__select{
+    padding: .5em;
+    border-radius: 7px;
+    border-width: 3px;
+    width: 100%;
+    border: 1px solid var(--FORM-BORDER-COLOR);
+}
+
+
+.login__forgot-password{
+    text-align: right;
+    margin:0  0 3rem  0;
+}
+
+.login__button,
+.registration__button
+{   width: 100%;
+    padding: .5em;
+    border-radius:  7px;
+    color: var(--BUTTON-COLOR);
+}
+
+.login__article,
+.registration__article{
+    margin: 3rem 0  0;
+    text-align: center;
+}
+
+
+                       /* REGISTRATION PAGE! */
+.registration__main{
+    height: 600px;}
