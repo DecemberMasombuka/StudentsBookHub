@@ -43,5 +43,57 @@ export default class AuthDAO{
             throw error;
         }
     }
+
+    //change password
+
+    static async forgotPasswordDAO(dbPoolAuth,email,hashedToken = null,expiry = null){
+        try {
+            validatedbPool(dbPoolAuth);
+            if(hashedToken === null && expiry === null){
+            const [result] = await dbPoolAuth.query('SELECT * FROM users WHERE email = ?',[email])
+            const user = result[0]; 
+
+            return user;
+            }
+
+             await dbPoolAuth.query('UPDATE users SET reset_token = ? , reset_token_expires = ? WHERE email = ?',[hashedToken,expiry,email])
+
+
+
+        } catch (error) {
+            console.error("Error in forget password:", error);
+            throw error;
+        }
+    }
+
+
+    //reset password
+    static async resetPassword(dbPoolAuth,hashedToken,expiryDate,newPassword){
+        try {
+            validatedbPool(dbPoolAuth);
+
+            console.log(hashedToken);
+            console.log(expiryDate);
+            console.log(newPassword);
+
+            console.log(Number(1757973690582) > Number(1757973171731) );
+
+            const [result] = await dbPoolAuth.query('SELECT * FROM users WHERE reset_token = ? AND reset_token_expires > ?',[hashedToken,expiryDate]);
+            const user = result[0];
+            console.log(result);
+            if(!user){
+                return
+            }
+
+            const [changePassword] = await dbPoolAuth.query('UPDATE users SET password_hash = ? ,reset_token=NULL ,reset_token_expires=NULL WHERE user_id = ? ',[newPassword,user.user_id]);
+            
+            return changePassword.affectedRows > 0;
+
+        } catch (error) {
+
+            console.error("Error Changing password:", error);
+            throw error;
+        }
+    }
 }
 

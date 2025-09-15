@@ -410,7 +410,8 @@ footer{
 
                        /*  LOGIN AND REGISTRATION PAGES! */
 .login__body,
-.registration__body{
+.registration__body,
+.forgot-passsword__body{
     width: 400px;
     margin: 0 auto;
     display: flex;
@@ -419,7 +420,9 @@ footer{
 }
 
 .login__main,
-.registration__main{
+.registration__main,
+.forgot-passsword__main
+{
     height: 500px;
     padding: var(--PADDING-TB) var(--PADDING-LR);
     border: 2px solid black;
@@ -428,13 +431,15 @@ footer{
 }
 
 .login__welcome-message,
-.registration__welcome-message{
+.registration__welcome-message,
+.forgot-passsword__welcome-message{
     margin:4rem 0  3rem;
     text-align: center;
 }
 
 .login__welcome,
-.registration__welcome{
+.registration__welcome,
+.forgot-passsword__welcome{
     font-weight: bold;
     font-size: large;
     display: block;
@@ -442,7 +447,8 @@ footer{
 
 .login__input,
 .registration__input,
-.registration__select{
+.registration__select,
+.forgot-passsword__input{
     padding: .5em;
     border-radius: 7px;
     border-width: 3px;
@@ -457,7 +463,8 @@ footer{
 }
 
 .login__button,
-.registration__button
+.registration__button,
+.forgot-passsword__button
 {   width: 100%;
     padding: .5em;
     border-radius:  7px;
@@ -465,7 +472,8 @@ footer{
 }
 
 .login__article,
-.registration__article{
+.registration__article,
+.forgot-passsword__article{
     margin: 3rem 0  0;
     text-align: center;
 }
