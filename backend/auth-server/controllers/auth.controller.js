@@ -6,9 +6,13 @@ import bycrypt from "bcrypt";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 
+
+
 const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
 const JWT_EXPIRATION = '2h';
 const dbPoolName = 'dbPoolAuth';
+
+const rootPath = "C:/Users/Deezy/Documents/Projects/WebDev/FullStack-Projects/Campus-Textbooks/StudentsBookHub/frontend/pages"
 
 
 //register
@@ -116,16 +120,12 @@ export const forgotPassword = async(req,res) =>{
             const  resetToken = crypto.randomUUID().toString('hex');
             hashedToken = crypto.createHash('sha256').update(resetToken).digest('hex');
             expiry = Date.now() + 15 * 60 * 1000;  //15 min
-            
 
             //store the token and expiry time in db
             await authDAO.forgotPasswordDAO(dbPoolAuth,email,hashedToken,expiry);
 
-
-            console.log(expiry);
-          /*   const resetLink = `http://localhost:3000/reset-password/${resetToken}`; */
-            const resetLink = `http://127.0.0.1:5500/frontend/pages/login.html${resetToken}`;
-
+            const resetLink = `http://localhost:5000/api/v1/auth/reset-password/${resetToken}`;
+           
             res.status(201).json({message: "Password reset link sent to your email", resetLink});
 
         
@@ -142,25 +142,41 @@ export const resetPassword = async(req,res) =>{
             //getdbpool
             const dbPoolAuth  = getdbPool(req,dbPoolName);
             const {token} = req.params;
-            console.log("token",token);
-            const  {newPassword} = req.body;
 
+       
+            const  {newPassword,confirmPassword} = req.body;
             const expiryDate = Date.now();
+            console.log("body", req.body);
+            //validation
+            if(confirmPassword  !==  newPassword){ return res.status(400).json({error:"Passwords do not match"})};
 
             const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
-            console.log("hashtoken",hashedToken);
+    
             const salt = await bycrypt.genSalt(10);
             const hashedNewPassword = await bycrypt.hash(newPassword,salt);
 
-
             const user = await authDAO.resetPassword(dbPoolAuth,hashedToken,expiryDate,hashedNewPassword);
 
-            if(!user)  return res.status(400).json({ message: "Invalid or expired token" });
-            
-            res.status(201).json({message: "Password reset successful! You can now  log in"});
+            if(!user) {return res.status(400).json({ message: "Invalid or expired token" });}
+    
+            res.status(201).json({message: "Password reset successful! You can now log in"});
         
     } catch (error) {
         console.error(`Reset password error ${error}`);
         res.status(500).json({error : error.message || "Server error during password reset"})
+    }
+}
+
+
+//reset Password link
+export const resetPasswordLink = (req,res) =>{
+    console.log(`Reset Password link page loads`);
+    try {
+
+        res.sendFile(rootPath + "/reset-password.html");
+        
+    } catch (error) {
+        console.error(`Reset password link error ${error}`);
+        res.status(500).json({error : error.message || "Server error during password reset link"})
     }
 }

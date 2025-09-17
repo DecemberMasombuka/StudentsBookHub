@@ -72,18 +72,10 @@ export default class AuthDAO{
         try {
             validatedbPool(dbPoolAuth);
 
-            console.log(hashedToken);
-            console.log(expiryDate);
-            console.log(newPassword);
-
-            console.log(Number(1757973690582) > Number(1757973171731) );
-
             const [result] = await dbPoolAuth.query('SELECT * FROM users WHERE reset_token = ? AND reset_token_expires > ?',[hashedToken,expiryDate]);
             const user = result[0];
-            console.log(result);
-            if(!user){
-                return
-            }
+     
+            if(!user)return
 
             const [changePassword] = await dbPoolAuth.query('UPDATE users SET password_hash = ? ,reset_token=NULL ,reset_token_expires=NULL WHERE user_id = ? ',[newPassword,user.user_id]);
             

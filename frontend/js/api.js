@@ -1,6 +1,9 @@
 const API_Endpoints= {
     registration :'http://localhost:5000/api/v1/auth/register',
     login : 'http://localhost:5000/api/v1/auth/login',
+    forgotPassword : 'http://localhost:5000/api/v1/auth/forgot-password',
+    resetPassword : (resetToken) => `http://localhost:5000/api/v1/auth/reset-password/${resetToken}`,
+
     getAllBooks : 'http://localhost:3000/api/v1/bookshub/textbooks',
     getCategories: 'http://localhost:3000/api/v1/bookshub/categories',
     addNewTextbook: 'http://localhost:3000/api/v1/bookshub/textbooks',
@@ -38,7 +41,7 @@ export const loginUser = async (userData) =>{
 
     const data = await response.json();
     if(!response.ok){
-        throw new Error(data.error || 'Login Failed');
+        throw new Error(data.message || 'Login Failed');
     };
 
     return data;
@@ -219,4 +222,49 @@ export const deleteBookListing = async (bookId,token) =>{
     } catch (err) {
         throw new Error(err.message || 'Unexpected error in deleting textbook listing')
     }
+}
+
+export const forgotPassword = async (userEmail) =>{
+
+    try {
+        const response = await fetch (`${API_Endpoints.forgotPassword}`,{
+        method : 'POST',
+        headers : {'Content-Type' : 'Application/json'},
+        body : JSON.stringify({email : userEmail})
+        
+        });
+        
+        const data = await response.json();
+
+        if(!response.ok){
+        throw new Error(data.message|| 'Send Reset Link password Failed');
+        }
+ 
+        return data
+    } catch (err) {
+        throw new Error(err.message || 'Unexpected error in sending reset link')
+    }
+}
+export const resetPassword = async (resetTokenInput,newPasswordInput,confirmPasswordInput) =>{
+    
+    try {
+        const response = await fetch(API_Endpoints.resetPassword(resetTokenInput),{
+            method : 'POST',
+            headers : {'Content-Type' : 'Application/json'},
+            body : JSON.stringify({newPassword : newPasswordInput, confirmPassword : confirmPasswordInput})
+        });
+       
+       
+        const data = await response.json();
+  
+
+        if(!response.ok){
+        throw new Error(data.message|| 'Change password Failed');
+        }
+
+          return data;
+    } catch (err) {
+        throw new Error(err.message || 'Unexpected error in changing password')
+    }
+
 }

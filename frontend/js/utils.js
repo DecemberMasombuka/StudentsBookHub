@@ -231,3 +231,12 @@ function divCardEventListener(mainElement){
 export function truncate(str,length){
  return str.length > length ? str.slice(0,length) + "..." : str
 }
+
+
+// --- Redirection function ---
+export function redirectTo(path,delay = 15000){
+    setTimeout(() => {
+        //window.location.href = path
+        window.location.replace(path);
+    },delay)
+}
