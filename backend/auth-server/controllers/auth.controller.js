@@ -2,9 +2,11 @@ import authDAO from "../dao/auth.DAO.js"
 import dotenv from "dotenv";
 dotenv.config();
 import { getdbPool } from "../../helpers/dbpool.js";
+import { sendEmail } from "../../helpers/sendEmail.js";
 import bycrypt from "bcrypt";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
+
 
 
 
@@ -125,6 +127,15 @@ export const forgotPassword = async(req,res) =>{
             await authDAO.forgotPasswordDAO(dbPoolAuth,email,hashedToken,expiry);
 
             const resetLink = `http://localhost:5000/api/v1/auth/reset-password/${resetToken}`;
+
+            await sendEmail({
+                to:"james.nyauza97@gmail.com",
+                subject : "Password Reset Request",
+                text : `Click here to reset your password : ${resetLink}`,
+                html : `<p>Click <a href ="${resetLink}">here</a> to reset your password</p>`
+            })
+            //const resetLink = `http://localhost:5000/api/v1/auth/reset-password/${resetToken}`;
+
            
             res.status(201).json({message: "Password reset link sent to your email", resetLink});
 
@@ -146,7 +157,7 @@ export const resetPassword = async(req,res) =>{
        
             const  {newPassword,confirmPassword} = req.body;
             const expiryDate = Date.now();
-            console.log("body", req.body);
+
             //validation
             if(confirmPassword  !==  newPassword){ return res.status(400).json({error:"Passwords do not match"})};
 
