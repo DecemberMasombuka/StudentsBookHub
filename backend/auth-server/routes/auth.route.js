@@ -15,7 +15,7 @@ router.post('/reset-password/:token',resetPassword);
 router.get('/reset-password/:token',resetPasswordLink);
 
 //Manage profile
-router.get('/profile/:id',authenticateJWT,getUser);
-router.put('/update-profile/:id',authenticateJWT,updateProfile);
+router.get('/profile',authenticateJWT,getUser);
+router.put('/update-profile',authenticateJWT,updateProfile);
 
 export default router;

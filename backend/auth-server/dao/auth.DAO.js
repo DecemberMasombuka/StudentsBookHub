@@ -93,7 +93,7 @@ export default class AuthDAO{
          try {
             validatedbPool(dbPoolAuth);
 
-            const [result] = await dbPoolAuth.query('SELECT email, phone_number , campus_location FROM users WHERE user_id = ?',[userId]);
+            const [result] = await dbPoolAuth.query('SELECT username ,email, phone_number , campus_location FROM users WHERE user_id = ?',[userId]);
             return result;
 
          } catch (error) {

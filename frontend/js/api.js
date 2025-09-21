@@ -3,6 +3,8 @@ const API_Endpoints= {
     login : 'http://localhost:5000/api/v1/auth/login',
     forgotPassword : 'http://localhost:5000/api/v1/auth/forgot-password',
     resetPassword : (resetToken) => `http://localhost:5000/api/v1/auth/reset-password/${resetToken}`,
+    getUser : `http://localhost:5000/api/v1/auth/profile`,
+    updateUser :  `http://localhost:5000/api/v1/auth/update-profile`,
 
     getAllBooks : 'http://localhost:3000/api/v1/bookshub/textbooks',
     getCategories: 'http://localhost:3000/api/v1/bookshub/categories',
@@ -224,6 +226,8 @@ export const deleteBookListing = async (bookId,token) =>{
     }
 }
 
+//Password related
+
 export const forgotPassword = async (userEmail) =>{
 
     try {
@@ -258,13 +262,54 @@ export const resetPassword = async (resetTokenInput,newPasswordInput,confirmPass
         const data = await response.json();
   
 
-        if(!response.ok){
-        throw new Error(data.message|| 'Change password Failed');
-        }
+        if(!response.ok){throw new Error(data.message|| 'Change password Failed')}
 
           return data;
     } catch (err) {
         throw new Error(err.message || 'Unexpected error in changing password')
     }
 
+}
+
+//User profile related
+export const getUserById = async(token) =>{
+     try {
+        const response = await fetch(API_Endpoints.getUser,{
+            method : 'GET',
+            headers : {'Content-Type ' : 'Application/json',
+                       'authorization' : `Bearer ${token}`
+            },
+        });
+
+        const data = await response.json();
+
+        if(!response.ok){throw new Error(data.message|| 'Retrieve user information Failed')}
+
+        return data;
+        
+     } catch (error) {
+       throw new Error(err.message || 'Unexpected error in getting user profile')
+     }
+};
+
+export const updateUserProfile = async (token,body ={}) =>{
+
+    try {
+        const response = await fetch(API_Endpoints.updateUserProfile,{
+            method : 'PUT',
+            headers : {'Content-Type' : 'Application/json',
+                        'Authorization' : `Bearer ${token}`
+            },
+            body: JSON.stringify(body)
+        });
+
+        const data =  await response.json();
+        if(!response.ok){
+            throw new Error(data.error || 'Update user profile Failed');
+        }
+
+        return data;
+    } catch (err) {
+        throw new Error(err.message || 'Unexpected error in updating profile') 
+    }
 }

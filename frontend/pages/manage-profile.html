@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Profile Page</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+    <header>
+        <h2 id="js-header_h2" class="header_h2">Manage Profile Listing!</h2>
+    </header class = "header">
+    <div class="header_nav">
+         <ul class="header__ul">
+             <li id="js-home-nav" ><a href="../pages/textbooks.html">Home</a></li>
+             <li id="js-mylisting-nav"><a  href="../pages/dashboard.html">My Listings</a></li>
+         </ul>
+    </div>
+
+    <main class = "manage-profile__main" id='main'>
+
+      <div class="header__manage-profile">
+        
+        <form class="header__manage-profile__form" id="js-manage-profile_form">
+          <div class="formGroup__div">
+            <label for="js-title-input" class="header__title_label  manage-profile__label">Username</label>
+              <input class="manage-profile__input" type="text" id="js-username-input" name="username" readonly required>
+          </div>
+
+          <div class="formGroup__div">
+
+            <label for="js-author-input" class="header__author_label  manage-profile__label">Email</label>
+              <input class="manage-profile__input"  type="email" id="js-email-input" name="email" placeholder="Enter your email" required>
+          </div>
+          
+          <div class="formGroup__div">
+            <label for="js-isbn-input" class="header__isbn_label  manage-profile__label"> Phone</label>
+              <input class="manage-profile__input"  type="tel" id="js-phone-input" name="phone_number" max="20" placeholder="Enter your phone number" required>
+          </div>
+              
+          <div class="formGroup__div">
+            <label for="js-edition-input" class="header__edition_label  manage-profile__label">Campus Location</label>
+                <select class="registration__select" name="campus_location" id="js-campusLocation-input">
+                    <option value="" disabled selected>Select closest campus</option>
+                    <option value="Main Campus">Main Campus</option>
+                    <option value="Bunting Road Campus">Bunting Road Campus</option>
+                    <option value="Doornfontein Campus">Doornfontein Campus</option>
+                    <option value="Soweto Campus">Soweto Campus</option>
+                </select>
+          </div>
+
+
+<!--      <div class="formGroup__div">
+            <label for="js-image-input" class="header__image_label  manage-profile__label">Image</label>
+            <input class="manage-profile__input manage-profile__file-input"  type="file" id="js-image-input" name="image" >
+          </div> -->
+
+          <div class="formGroup__buttons">
+            <button type="submit" class="header_update-profile   manage-profile__button" id="js-manage-profile-button">✅Update Profile</button>
+            <button type="reset" class="header_cancel-profile  manage-profile__button" id="js-cancel-profile-button">❌Cancel</button>
+          </div>
+          
+
+        </form>
+     </div>
+    </main>
+    <div class="message-box" id="js-message-box"></div>
+    <footer>  
+        <p>
+            <span class="nowrap">Copyright &copy; <time id = "year"></span>
+            <span class="nowrap">Student Books Hub!</span>
+        </p>
+    </footer>
+    
+</body>
+     <script src="https://cdn.jsdelivr.net/npm/jwt-decode@latest/build/jwt-decode.min.js"></script>
+     <script type="module" src="../js/api.js"></script>
+     <script type="module" src="../js/pages/manage-profile.js"></script>
+     <!-- <script type="module" src="../js/pages/logout.js"></script> -->
+
+</html>
