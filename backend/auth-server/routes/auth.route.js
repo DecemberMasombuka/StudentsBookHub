@@ -1,6 +1,6 @@
 import express from "express";
-import {register, login,forgotPassword,resetPassword,resetPasswordLink} from "../controllers/auth.controller.js";
-
+import {register, login,forgotPassword,resetPassword,resetPasswordLink,getUser,updateProfile} from "../controllers/auth.controller.js";
+import { authenticateJWT } from "../../shared/auth.middleware.js";
 
 const router = express.Router();
 
@@ -13,5 +13,9 @@ router.post('/login', login);
 router.post('/forgot-password',forgotPassword);
 router.post('/reset-password/:token',resetPassword);
 router.get('/reset-password/:token',resetPasswordLink);
+
+//Manage profile
+router.get('/profile/:id',authenticateJWT,getUser);
+router.put('/update-profile/:id',authenticateJWT,updateProfile);
 
 export default router;

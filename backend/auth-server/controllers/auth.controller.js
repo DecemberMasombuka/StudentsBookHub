@@ -6,6 +6,7 @@ import { sendEmail } from "../../helpers/sendEmail.js";
 import bycrypt from "bcrypt";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
+import { authorizationCheck } from "../../helpers/auth.validation.js";
 
 
 
@@ -189,5 +190,75 @@ export const resetPasswordLink = (req,res) =>{
     } catch (error) {
         console.error(`Reset password link error ${error}`);
         res.status(500).json({error : error.message || "Server error during password reset link"})
+    }
+}
+
+//get logged in user information
+export const  getUser = async(req,res) =>{
+     try {
+
+            authorizationCheck(req,res);
+
+            //getdbpool
+            const dbPoolAuth  = getdbPool(req,dbPoolName);
+            const {userId} = req.user //get user Id from the middleware
+
+            const user = await authDAO.getUserDAO(dbPoolAuth,parseInt(userId));
+
+            if(!user) {return res.status(400).json({ message: "User information is not available" });}
+
+            res.json(user);
+        
+     } catch (error) {
+        console.error(`Get user information error ${error}`);
+        res.status(500).json({error : error.message || "Server error durinng retrieving user's information"})  
+     }
+}
+
+//update user profile
+export const updateProfile = async(req,res) =>{
+    try {
+           authorizationCheck(req,res);
+
+            //getdbpool
+            const dbPoolAuth  = getdbPool(req,dbPoolName);
+            const {userId} = req.user //get user Id from the middleware
+            
+            const userData = req.body;
+
+            const allowedField = 
+            [
+                "email",
+                "phone_number",
+                "campus_location"
+            ];
+
+            const fieldsToUpdate = {};
+            let hasValidField = false;
+
+            allowedField.some(field =>{
+                if(userData[field] != undefined && userData[field] !== null){
+                    fieldsToUpdate[field] = userData[field];
+                    hasValidField =  true
+                }
+            });
+
+           if(!hasValidField){
+                return res.status(400).json({ error: "At least one field must be provided for update." });
+            };
+
+            const success = await authDAO.updateProfileDAO(dbPoolAuth,userId,fieldsToUpdate)
+
+             if (!success || success.length === 0) {
+                
+                return res.status(404).json({ error: "User not found or no permission to make an update or no updates to make." });
+              } else {
+                return res.status(200).json({ message: "User profile updated successfully." });
+                
+              }
+
+    } catch (error) {
+        console.error(`Update profile error ${error}`);
+        res.status(500).json({error : error.message || "Server error during profile update"})
     }
 }

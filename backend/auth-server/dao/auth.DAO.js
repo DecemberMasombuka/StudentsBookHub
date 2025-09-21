@@ -87,5 +87,53 @@ export default class AuthDAO{
             throw error;
         }
     }
+
+    //Get user information
+    static async getUserDAO(dbPoolAuth,userId){
+         try {
+            validatedbPool(dbPoolAuth);
+
+            const [result] = await dbPoolAuth.query('SELECT email, phone_number , campus_location FROM users WHERE user_id = ?',[userId]);
+            return result;
+
+         } catch (error) {
+            console.error("Error retrieving user information", error);
+            throw error;
+         }
+    }
+
+
+    //Update user information
+    static async updateProfileDAO(dbPoolAuth,userId,fieldsToUpdate){
+        try {
+            validatedbPool(dbPoolAuth);
+
+            const updateKeys = Object.keys(fieldsToUpdate);
+            
+           //check if it's the owner that's making updates
+           const [isTheOwner] = await dbPoolAuth.query('SELECT * FROM users WHERE user_id = ?',[userId]);
+           
+           if(isTheOwner.length === 0){return isTheOwner};
+
+        //UPDATE tableName
+        //SET email  = "" ,phone_number = "", ...
+        //WHERE user_Id = userId
+
+        const setClause = updateKeys.map(key => `${key} = ?`).join(', ');
+        const updateValues = updateKeys.map(key => fieldsToUpdate[key]);
+
+        const query = `UPDATE users SET ${setClause} WHERE user_id = ?`;
+
+        const allValues = [...updateValues,userId];
+        const[result] = await dbPoolAuth.query(query,allValues);
+
+        return result.affectedRows > 0;
+          
+          
+        } catch (error) {
+            console.error("Error updating user information", error);
+            throw error; 
+        }
+    }
 }
 
