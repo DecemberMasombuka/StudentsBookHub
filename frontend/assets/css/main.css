@@ -318,7 +318,8 @@ footer{
                        /*  UPDATE/EDIT LISTINGS PAGE! */
 
 
-.update-book__main{
+.update-book__main,
+.manage-profile__main{
     flex: 1;
 }
 
@@ -338,7 +339,7 @@ footer{
 
 .header__update-book__form> * {
     flex: 0 0 23.84%;   /*stop flex grow and shrink ,keep it 23.84*/
-    max-width: 23.84%;   /* just precautions to mkeep the max width at 23.84  */
+    max-width: 23.84%;   /* just precautions to keep the max width at 23.84  */
 }
 
 .header__add-book__form> * {
@@ -347,8 +348,10 @@ footer{
 }
 
 
+
 .update-book__label,
-.add-book__label{
+.add-book__label,
+.manage-profile__label{
     display: block;
     font-weight: bolder;
 }
@@ -359,7 +362,9 @@ footer{
 .update-book__select ,
 .add-book__select,
 .update-book__textarea,
-.add-book__textarea{
+.add-book__textarea,
+.manage-profile__input,
+.manage-profile__select{
     padding: .4em;
     border-radius: 15px;
     border-width: 2px;
@@ -385,7 +390,8 @@ footer{
 }
 
 .update-book__button, 
-.header_submit-book
+.header_submit-book,
+.manage-profile__button
 {
     padding: .5em;
     border-radius:  15px;
@@ -405,8 +411,26 @@ footer{
     padding: .2em;
     border-radius:  15px;
     color: var(--BUTTON-COLOR);
+
+
 }
 
+                       /*  MANAGE PROFILE PAGES! */
+
+.manage-profile__main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header__manage-profile__form{
+ width: 400px
+
+}
+
+.manage-profile__username{
+    background-color: rgb(197, 194, 194);
+}
 
                        /*  LOGIN AND REGISTRATION PAGES! */
 .login__body,

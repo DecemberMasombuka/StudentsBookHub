@@ -59,6 +59,8 @@ document.getElementById('js-reset-filters').addEventListener('click', () => {
 
 document.addEventListener("DOMContentLoaded", function() {
 
+
+    console.log(getToken());
   //if user is authenticated, then hide/show certain nav bar elements(login,register,logout);
     if(isAuthenticated()){
         myListingNav.style.display = 'js-mylisting-nav';

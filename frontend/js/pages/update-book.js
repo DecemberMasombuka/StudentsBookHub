@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded',async () =>{
 
         }
     } catch (error) {
-        console.error("Error getting book :", error.message);
+        console.error("Error getting book : ", error.message);
         
         displayMessage(messageBoxElement, error.message, true);
     }
@@ -91,7 +91,7 @@ updateForm.addEventListener('submit', async (event) =>{
             }
             
         } catch (error) {
-            console.error("Error adding textbook", error.message);
+            console.error("Error updating textbook", error.message);
         
             displayMessage(messageBoxElement, error.message, true); 
         }

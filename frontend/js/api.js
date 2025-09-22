@@ -274,11 +274,12 @@ export const resetPassword = async (resetTokenInput,newPasswordInput,confirmPass
 //User profile related
 export const getUserById = async(token) =>{
      try {
+       
         const response = await fetch(API_Endpoints.getUser,{
             method : 'GET',
-            headers : {'Content-Type ' : 'Application/json',
-                       'authorization' : `Bearer ${token}`
-            },
+            headers : {'Content-Type' : 'Application/json',
+                       'Authorization' : `Bearer ${token}`
+            }
         });
 
         const data = await response.json();
@@ -287,7 +288,7 @@ export const getUserById = async(token) =>{
 
         return data;
         
-     } catch (error) {
+     } catch (err) {
        throw new Error(err.message || 'Unexpected error in getting user profile')
      }
 };
@@ -295,7 +296,7 @@ export const getUserById = async(token) =>{
 export const updateUserProfile = async (token,body ={}) =>{
 
     try {
-        const response = await fetch(API_Endpoints.updateUserProfile,{
+        const response = await fetch(API_Endpoints.updateUser,{
             method : 'PUT',
             headers : {'Content-Type' : 'Application/json',
                         'Authorization' : `Bearer ${token}`

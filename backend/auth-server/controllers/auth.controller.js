@@ -217,6 +217,7 @@ export const  getUser = async(req,res) =>{
 
 //update user profile
 export const updateProfile = async(req,res) =>{
+    console.log('UPDATE PROFILE CONTROLLER');
     try {
            authorizationCheck(req,res);
 
